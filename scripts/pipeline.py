@@ -29,13 +29,20 @@ OUT_HTML = os.path.join(BASE, "dist", "market-signal.html")
 
 
 def find_node() -> str:
-    """MB_NODE > WorkBuddy 托管 node（取版本号最大的）> PATH 里的 node。"""
+    """MB_NODE > WorkBuddy 托管 node（取版本号最大的）> PATH 里的 node。
+
+    托管目录里 Windows 叫 node.exe、类 Unix 叫 node，两种都得认：
+    只匹配 node.exe 的话，在 macOS / Linux 上会跳过托管目录直接落到 PATH，
+    而 PATH 里的 node 版本可能过旧，构建会失败。
+    """
     env = os.environ.get("MB_NODE")
     if env and os.path.exists(env):
         return env
     home = os.path.expanduser("~")
-    pat = os.path.join(home, ".workbuddy", "binaries", "node", "versions", "*", "node.exe")
-    cands = [p for p in glob.glob(pat) if os.path.exists(p)]
+    base = os.path.join(home, ".workbuddy", "binaries", "node", "versions")
+    cands: list[str] = []
+    for exe in ("node.exe", "node"):
+        cands += [p for p in glob.glob(os.path.join(base, "*", exe)) if os.path.exists(p)]
     if cands:
         cands.sort(key=lambda p: [int(x) for x in os.path.basename(os.path.dirname(p))
                                   .split("-")[0].split(".") if x.isdigit()] or [0])
