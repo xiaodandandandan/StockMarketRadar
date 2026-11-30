@@ -1,0 +1,532 @@
+/* ==========================================================================
+   面板层：评分仪表、五维条、入场条件核对、指数卡、板块走势与资金、全球联动
+   ========================================================================== */
+
+/* ---------- 仪表 ---------- */
+.gauge-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px;
+  flex: 1;
+}
+.gauge {
+  position: relative;
+  width: 230px;
+  height: 132px;
+}
+.gauge canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gauge-txt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  text-align: center;
+}
+.gauge-txt .v {
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.gauge-txt .l {
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.gauge-txt .pst {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 1px;
+  font-style: normal;
+  opacity: 0.85;
+}
+.gauge-note {
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+  padding: 0 6px;
+}
+
+/* ---------- 五维条 ---------- */
+.dims {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0;
+  overflow: hidden;
+}
+.dim {
+  display: grid;
+  grid-template-columns: 44px 1fr 62px;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  transition: 0.15s;
+}
+.dim:last-child {
+  border-bottom: none;
+}
+.dim:hover {
+  background: var(--panel2);
+}
+.dim .k {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.dim .bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel2);
+  position: relative;
+  overflow: hidden;
+}
+.dim .bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dim .bar.u i {
+  background: linear-gradient(90deg, var(--up), #ff7a85);
+}
+.dim .bar.m i {
+  background: linear-gradient(90deg, var(--gold), #f5cf6e);
+}
+.dim .bar.d i {
+  background: linear-gradient(90deg, var(--down), #3ede9f);
+}
+.dim .t {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 6px;
+  grid-column: 1/4;
+  line-height: 1.5;
+  white-space: normal;
+}
+.dim .s {
+  text-align: right;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.dim .s small {
+  font-size: 10px;
+  color: var(--dim);
+  font-weight: 400;
+}
+
+/* ---------- 入场条件核对 ---------- */
+.checks-wrap {
+  border-top: 1px solid var(--line);
+}
+.checks-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 11.5px;
+}
+.checks-h b {
+  font-weight: 600;
+}
+.checks-h span {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 10.5px;
+}
+.checks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+.chk {
+  background: var(--panel);
+  padding: 10px 14px 12px;
+  position: relative;
+}
+.chk .h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.chk .h i {
+  font-style: normal;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+}
+.chk.ok .h i {
+  background: color-mix(in srgb, var(--acc) 22%, transparent);
+  color: var(--acc);
+}
+.chk.no .h i {
+  background: var(--panel2);
+  color: var(--dim);
+  border: 1px solid var(--line);
+}
+.chk .v {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 6px;
+  letter-spacing: -0.2px;
+}
+.chk.ok .v {
+  color: var(--acc);
+}
+.chk.no .v {
+  color: var(--muted);
+}
+.chk .n {
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+@media (max-width: 1240px) {
+  .checks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- 指数卡 ---------- */
+.idx {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: 0.16s;
+  position: relative;
+  overflow: hidden;
+}
+.idx::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: 0.16s;
+}
+.idx:hover {
+  border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
+  transform: translateY(-1px);
+}
+.idx.on::after {
+  background: var(--acc);
+}
+.idx.on {
+  border-color: color-mix(in srgb, var(--acc) 55%, var(--line));
+}
+.idx .n {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.idx .p {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin: 3px 0 1px;
+}
+.idx .c {
+  font-size: 11.5px;
+}
+.idx .meta {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--dim);
+}
+.idx .meta div {
+  display: flex;
+  justify-content: space-between;
+}
+.idx .meta b {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ---------- 板块走势与资金 ---------- */
+.sec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.sec {
+  padding: 12px 14px 11px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: 0.14s;
+  position: relative;
+}
+.sec:nth-child(3n) {
+  border-right: none;
+}
+.sec:hover {
+  background: color-mix(in srgb, var(--acc) 5%, var(--panel));
+}
+.sec-h {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 1px;
+}
+.sec-h .nm {
+  font-size: 12.5px;
+  color: var(--txt);
+  font-weight: 600;
+}
+.sec-h .px {
+  margin-left: auto;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.sec-h .pc {
+  font-size: 11px;
+  min-width: 52px;
+  text-align: right;
+}
+.sec canvas {
+  width: 100%;
+  height: 104px;
+  display: block;
+  cursor: zoom-in;
+  margin: 5px 0 7px;
+}
+.sec-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.sec-meta div {
+  min-width: 0;
+}
+.sec-meta b {
+  display: block;
+  font-size: 9.5px;
+  color: var(--dim);
+  font-weight: 500;
+  margin-bottom: 1px;
+}
+.sec-meta span {
+  font-size: 10.5px;
+  color: var(--txt);
+  white-space: nowrap;
+}
+.sec-flow {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+}
+.fl-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 10px;
+  color: var(--dim);
+  margin-bottom: 5px;
+}
+.fl-h b {
+  font-size: 12px;
+  font-weight: 600;
+}
+.fl-bar {
+  height: 5px;
+  border-radius: 2.5px;
+  display: flex;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+}
+.fl-bar i {
+  display: block;
+  height: 100%;
+}
+.fl-d {
+  font-size: 9.5px;
+  color: var(--dim);
+  margin-top: 5px;
+  line-height: 1.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sec-foot {
+  padding: 10px 16px 12px;
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.75;
+  border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.sec-foot b {
+  color: var(--muted);
+  font-weight: 500;
+}
+.sec-sep {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 10px;
+  color: var(--dim);
+  background: color-mix(in srgb, var(--panel2) 65%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+.sec-sep b {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 10.5px;
+}
+.sec-sep span {
+  margin-left: auto;
+}
+
+/* ---------- 全球联动判定 ---------- */
+.gk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel2) 45%, transparent);
+}
+.gk-t {
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.3px;
+  margin-right: 2px;
+}
+.gk-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.gk-chip.ov {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--line) 70%, var(--acc));
+}
+.gk-chip .v {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+}
+.gk-verdict {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.gk-verdict.weak {
+  color: var(--down);
+  border-color: color-mix(in srgb, var(--down) 45%, transparent);
+  background: color-mix(in srgb, var(--down) 11%, transparent);
+}
+.gk-verdict.near {
+  color: var(--down);
+  border-color: color-mix(in srgb, var(--down) 30%, transparent);
+  background: color-mix(in srgb, var(--down) 6%, transparent);
+}
+.gk-verdict.soft {
+  color: var(--gold);
+  border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+}
+.gk-verdict.ok {
+  color: var(--up);
+  border-color: color-mix(in srgb, var(--up) 30%, transparent);
+  background: color-mix(in srgb, var(--up) 7%, transparent);
+}
+.gk-ov {
+  font-size: 10px;
+  color: var(--dim);
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+}
+.gk-ov b {
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.comm-warn {
+  padding: 16px;
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.85;
+}
+
+@media (max-width: 1240px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .idx-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+  .emo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    padding: 0 12px;
+  }
+  .idx-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dim {
+    grid-template-columns: 38px 1fr 54px;
+  }
+}

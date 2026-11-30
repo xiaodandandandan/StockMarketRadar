@@ -1,0 +1,3 @@
+# 采集层依赖（scripts/*.py）
+# 缠论内核 chanlun_core.py 只用标准库，不在此列出。
+requests>=2.31

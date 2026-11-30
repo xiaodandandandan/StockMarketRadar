@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 采集缓存（可重新拉取，不进版本库）
+cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 自检截图（无头 Chrome 的临时产物，命名是 .s1.png / .v.png 这种点前缀）
+.*.png
+_p*.png

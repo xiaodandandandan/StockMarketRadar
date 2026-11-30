@@ -1,0 +1,26 @@
+{
+  "name": "market-dashboard",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "大盘空仓入场信号分析复盘工作台（缠论结构 · 量能 · 宽度 · 外围）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "collect": "python scripts/collect.py",
+    "collect:sectors": "python scripts/sectors.py",
+    "refresh": "python scripts/collect.py && python scripts/sectors.py"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vue-tsc": "^2.1.10"
+  }
+}
