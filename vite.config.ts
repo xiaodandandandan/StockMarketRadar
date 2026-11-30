@@ -1,7 +1,7 @@
 import { defineConfig, type Connect, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
-import { spawn } from 'node:child_process'
+import { spawn, execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import path from 'node:path'
@@ -56,6 +56,24 @@ const pushLog = (line: string): void => {
 }
 
 /** 找可用的 python：环境变量 > 项目 .venv > WorkBuddy 托管 venv > PATH 里的 python */
+/** Node 没有内置 which：跑一次平台自带的查找命令，失败返回 null。 */
+function which(cmd: string): string | null {
+  try {
+    const bin = process.platform === 'win32' ? 'where' : 'which'
+    const out = execFileSync(bin, [cmd], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+    const first = out
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .find(Boolean)
+    return first || null
+  } catch {
+    return null
+  }
+}
+
 function pythonBin(): string {
   const cands = [
     process.env.MB_PYTHON,
@@ -65,6 +83,13 @@ function pythonBin(): string {
     path.join(homedir(), '.workbuddy', 'binaries', 'python', 'envs', 'default', 'bin', 'python'),
   ].filter((x): x is string => !!x)
   for (const c of cands) if (existsSync(c)) return c
+
+  // PATH 兜底：类 Unix 上经常只有 python3 没有 python，Windows 上常是 py。
+  const names = process.platform === 'win32' ? ['python', 'py'] : ['python3', 'python']
+  for (const n of names) {
+    const hit = which(n)
+    if (hit) return hit
+  }
   return 'python'
 }
 

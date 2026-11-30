@@ -10,6 +10,31 @@ Vue 3 + TypeScript + Vite 的单页看板：两市成交额 + 上证 / 深证 / 
   
 两侧的契约是 `public/data.json` 与 `public/sectors.json`（字段定义见 `src/types/market.ts`）。
 
+## 从零部署
+
+前置：**Python 3.9+**、**Node 18+**。Windows / macOS / Linux 均可，不需要预先装任何 Python 包。
+
+```bash
+git clone <仓库地址> market-dashboard
+cd market-dashboard
+
+python scripts/setup.py --install   # 自检环境 + 装 pip / npm 依赖
+python scripts/pipeline.py          # 采集 → 构建 → 打包，出单文件网页
+```
+
+`setup.py` 只做三件事：确认 Python 与 Node 版本够、`pip install -r requirements.txt`、`npm install`。
+它不写任何全局配置，依赖只落在项目内的 `node_modules/` 和当前解释器的 site-packages 里。
+想隔离环境就先 `python -m venv .venv` 并激活，脚本会优先识别项目下的 `.venv/`。
+
+三个平台的命令写法：
+
+| 平台 | Python 命令 | 备注 |
+|---|---|---|
+| Windows | `py scripts\setup.py --install` | 也可能是 `python`，取决于安装方式 |
+| macOS / Linux | `python3 scripts/setup.py --install` | 系统通常只有 `python3` |
+
+版本不够或依赖缺失时，`setup.py` 会直接告诉你缺哪项、该敲什么命令，退出码非 0。
+
 ## 一键出网页
 
 ```bash
